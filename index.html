@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhane McCorvey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal hub: proud, warm, credible, like a commencement program
+   IDEA   the history timeline strung above a classroom board: every year a panel, pinned in order
+   PICTURE full-length portrait on a white backdrop, then the timeline as a blue band at true year spacing
+   COLOUR white ground, Jackson State royal blue fields, rust (the graduation blazer) as the sharp accent, FAIR gold only on FAIR
+   TYPE   Archivo expanded 800 for display + Public Sans for text
+   LAYOUT laptop: name and figures left, portrait right running to the band; phone: name, portrait, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0d1430,#eef1fb);--mute:light-dark(#4a5373,#a9b1cc);--blue:light-dark(#1d3fae,#5d7ef0);--deep:light-dark(#12297a,#101a3d);--rust:light-dark(#b0482a,#e9825f);--gold:#d6a935;--line:light-dark(#dfe3ef,#262f4f);--card:light-dark(#f3f5fb,#121a33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:118%;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:850}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:19px;color:var(--mute)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font:800 18px/1 Archivo,sans-serif;font-stretch:118%;color:var(--ink);text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+.links a:hover{color:var(--rust)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:end;padding-bottom:0}
+.hero h1{font-size:clamp(40px,max(9vw,min(15vw,56px)),128px);font-weight:900;color:var(--blue);line-height:.92;margin-bottom:24px}
+.hero .role{font-size:clamp(19px,2vw,23px);font-weight:600;max-width:30ch;margin-bottom:12px}
+.hero .now{color:var(--mute);margin-bottom:28px}
+.hero .now b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:clamp(28px,4vw,56px)}
+.figs div{padding:16px 16px 6px 0}
+.figs strong{display:block;font:850 clamp(30px,3.4vw,42px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--rust);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.35}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn:hover{border-color:var(--rust);color:var(--rust)}
+.btn.solid:hover{background:var(--rust);color:#fff}
+.portrait{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.portrait img{position:relative;width:min(100%,430px);aspect-ratio:3/4.4;object-fit:cover;object-position:50% 8%;border-radius:220px 220px 0 0;border:10px solid var(--blue);border-bottom:0;background:#fff}
+.blue{background:var(--deep);color:#fff}
+.blue .lede,.blue p{color:#dbe2fb}
+.blue a{color:#fff}
+.film{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
+.film blockquote{margin:0;font:800 clamp(24px,2.6vw,32px)/1.15 Archivo,sans-serif;font-stretch:110%;letter-spacing:-.01em}
+.film cite{display:block;margin-top:14px;font:400 15px "Public Sans",sans-serif;color:#b9c5f4;font-style:normal}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about figure{margin:0}
+.about figure img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.about h2{margin-bottom:20px}
+.pull{border-left:4px solid var(--rust);padding:4px 0 4px 18px;margin:24px 0;font-size:19px;font-weight:600}
+.pull small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+.tl-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.arrows button:hover{background:#fff;color:var(--deep)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 18px;position:relative;scrollbar-color:#6f86d8 transparent}
+.year{flex:0 0 min(330px,84%);scroll-snap-align:start;position:relative;padding-top:26px}
+.year::before{content:"";position:absolute;top:8px;left:-16px;right:0;height:3px;background:#6f86d8}
+.year::after{content:"";position:absolute;top:2px;left:0;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--deep)}
+.year h3{font-size:44px;font-weight:900;color:#fff;margin:6px 0 14px}
+.year ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.year li{background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;color:#e7ecfd}
+.year li b{display:block;color:var(--gold);font-size:13px;font-weight:700;margin-bottom:2px}
+.fair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.logo-card{background:#000;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;color:#f6e7b8;text-align:center}
+.logo-card img{width:min(100%,320px)}
+.logo-card p{margin:0;color:#e8d9a8;font-size:15px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.pillars div{border-top:3px solid var(--gold);padding-top:10px}
+.pillars h3{font-size:17px;margin-bottom:4px}
+.pillars p{font-size:15px;color:var(--mute);margin:0}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;padding:0;list-style:none;margin:0 0 24px}
+.progs li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.progs b{display:block}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.impact div{background:var(--card);border-radius:12px;padding:18px}
+.impact strong{display:block;font:850 34px/1 Archivo,sans-serif;font-stretch:112%;color:var(--blue);white-space:nowrap}
+.impact span{display:block;font-size:14.5px;color:var(--mute);margin-top:8px;line-height:1.4}
+.photos2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.photos2 img{border-radius:12px;width:100%;height:100%;max-height:340px;object-fit:cover}
+.honors{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px 28px;margin-top:28px}
+.honors section{border-top:2px solid var(--ink);padding-top:12px}
+.honors h3{font-size:17px;color:var(--rust);margin-bottom:8px}
+.honors ul{margin:0;padding:0;list-style:none}
+.honors li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.honors li span{color:var(--mute);white-space:nowrap}
+.press{list-style:none;padding:0;margin:28px 0 0;border-top:2px solid var(--ink)}
+.press li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.press time{font-weight:700;color:var(--mute);font-size:15px;white-space:nowrap}
+.press a{font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
+.press a:hover{color:var(--rust);text-decoration:underline}
+.press p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:28px}
+.vid{text-decoration:none;color:var(--ink);display:block}
+.vid .th{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--deep);position:relative}
+.vid .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.vid:hover .th img{transform:scale(1.04)}
+.vid .th::after{content:"▶";position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center;font-size:15px}
+.vid h3{font-size:17px;margin:12px 0 4px}
+.vid p{font-size:14.5px;color:var(--mute);margin:0}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:24px}
+.gal figure{flex:0 0 min(340px,80%);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.gal-head .arrows button{border-color:var(--ink);color:var(--ink)}
+.gal-head .arrows button:hover{background:var(--ink);color:var(--bg)}
+.close{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+.close h2{color:#fff;margin-bottom:16px}
+.give{display:grid;gap:12px}
+.give a{display:block;background:#ffffff12;border:1px solid #ffffff2e;border-radius:12px;padding:16px 18px;text-decoration:none}
+.give a:hover{background:#ffffff22}
+.give b{display:block;font-size:17px}
+.give span{font-size:14.5px;color:#cdd6f7}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.social a{border:2px solid #fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}
+.social a:hover{background:#fff;color:var(--deep)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.film,.about,.fair,.close{grid-template-columns:minmax(0,1fr)}.about figure{max-width:520px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.portrait{order:2;max-width:420px;margin:0 auto 8px;width:100%}.hero .text{display:contents}.hero h1{order:0}.hero .role,.hero .now,.hero .cta{order:1}.figs{order:3}.pillars{grid-template-columns:minmax(0,1fr)}.progs{grid-template-columns:minmax(0,1fr)}.photos2{grid-template-columns:minmax(0,1fr)}.press li{grid-template-columns:minmax(0,1fr);gap:2px}.links{gap:2px 14px}.links a{font-size:14px}}
+
+@media(max-width:600px){
+nav.top .wrap{padding:8px 0;gap:0}
+.mark{display:none}
+.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;width:100%;padding:0 12px}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font-size:15px;padding:10px 10px;min-height:44px;display:flex;align-items:center}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cta .btn{justify-content:center;padding:0 10px;font-size:15px}
+.film>div{order:-1}
+.social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.social a{text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;font-size:14.5px}
+.impact strong{font-size:30px}
+.social a:last-child:nth-child(odd){grid-column:1/-1}
+.hero h1{margin-bottom:18px}
+}
+@media(max-width:380px){.figs strong{font-size:27px}.figs div{padding-right:10px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Zhane McCorvey</a>
+    <div class="links">
+      <a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#fair">FAIR</a><a href="#honors">Honors</a><a href="#press">Press</a><a href="#watch">Watch</a><a href="#connect">Connect</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div class="text">
+      <h1>Zhane McCorvey</h1>
+      <p class="role">Educator, founder of FAIR, and social impact leader from Maple Heights, Ohio.</p>
+      <p class="now">Now: <b>M.A. in Social Impact Leadership</b>, University of Michigan, inaugural cohort. <b>B.S. in Social Science Education</b>, Jackson State University, class of 2026.</p>
+      <div class="cta">
+        <a class="btn solid" href="#film">Watch my story</a>
+        <a class="btn" href="#fair">See FAIR's work</a>
+      </div>
+      <div class="figs">
+        <div><strong>16</strong><span>Age I founded FAIR, in August 2020</span></div>
+        <div><strong>2024–25</strong><span>White House HBCU Scholar</span></div>
+        <div><strong>7×</strong><span>Dean's List scholar at Jackson State</span></div>
+        <div><strong>183</strong><span>Applications to the Sean M. Boger Legacy Scholarship, two rounds</span></div>
+      </div>
+    </div>
+    <div class="portrait"><img src="img/hero.jpg" alt="Zhane McCorvey in a rust blazer and tie, arms crossed, smiling"></div>
+  </div>
+</header>
+
+<section class="band blue" id="film">
+  <div class="wrap film">
+    <video controls preload="metadata" poster="media/at-sixteen-poster.jpg">
+      <source src="media/at-sixteen.mp4" type="video/mp4">
+    </video>
+    <div>
+      <h2 style="margin-bottom:18px">At sixteen, I started FAIR</h2>
+      <blockquote>“You don't have to wait until you're somebody to do something meaningful. You can start now.”</blockquote>
+      <cite>From my digital story, about four minutes</cite>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap about">
+    <figure>
+      <img src="img/classroom.jpg" alt="Zhane in a vest and tie seated in a classroom surrounded by painted portraits of civil rights leaders" loading="lazy">
+      <figcaption>Student teaching, spring 2026: the classroom with Ruby Bridges and John Lewis on the walls.</figcaption>
+    </figure>
+    <div>
+      <h2>A teacher who looked like me changed the plan</h2>
+      <p class="lede">I was born in Cleveland and grew up in Maple Heights, Ohio. In seventh grade I had my first Black male teacher, a substitute who became our history teacher. That is why I went into education.</p>
+      <p>I started speaking up early. As a ninth grader I stood up at a Maple Heights Board of Education meeting to propose S.A.F.E., a free summer program for kids ages 10 to 18. In the summer of 2020, at 16, I asked the city for Black Lives Matter murals, raised $2,810 from 96 donors, and registered a nonprofit: Facing American Inequalities Responsibly.</p>
+      <div class="pull">“That didn't stop my mission. That just stopped the project.”<small>On the mural that was never painted, FAIR5 video, 2025</small></div>
+      <p>I served as National Student President of Educators Rising, then went to Jackson State University, where I led in student government and the NAACP, became a White House HBCU Scholar and joined the Student Hall of Fame. My mom and my grandmother are both educators; I carry their work as legacy. Today I'm building FAIR and studying social impact leadership at the University of Michigan.</p>
+      <p style="font-weight:700">Create impact. Open doors. Build legacy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="timeline">
+  <div class="wrap">
+    <div class="tl-head">
+      <div><h2>The timeline</h2><p class="lede" style="margin:10px 0 0">From a school board microphone to a national stage, year by year.</p></div>
+      <div class="arrows"><button type="button" data-go="tl" data-dir="-1" aria-label="Earlier years">←</button><button type="button" data-go="tl" data-dir="1" aria-label="Later years">→</button></div>
+    </div>
+    <div class="track" id="tl" tabindex="0" aria-label="Timeline, scroll sideways"></div>
+  </div>
+</section>
+
+<section class="band" id="fair">
+  <div class="wrap">
+    <div class="fair">
+      <div class="logo-card">
+        <img src="img/fair-logo.jpg" alt="FAIR logo: gold Lady Justice holding scales and a torch" loading="lazy">
+        <p>Breaking the barriers of today for a better tomorrow.</p>
+      </div>
+      <div>
+        <h2 style="margin-bottom:16px">FAIR turned a rejected mural into a movement</h2>
+        <p class="lede">Facing American Inequalities Responsibly is the 501(c)(3) I founded in Maple Heights in 2020. I lead it as Founder and Executive Director, with a volunteer team and board and no paid staff.</p>
+        <div class="pillars">
+          <div><h3>Educational equity</h3><p>Every student deserves the education they need.</p></div>
+          <div><h3>Micro-grants</h3><p>Funding small projects by young changemakers.</p></div>
+          <div><h3>Scholarships</h3><p>Money that goes straight to students' pockets.</p></div>
+        </div>
+        <ul class="progs">
+          <li><b>Bessie Armstrong Justice Scholarship</b>FAIR's first scholarship, named for my late grandmother</li>
+          <li><b>Armstrong Leadership &amp; Legacy Fund</b>Scholarships with mentors for HBCU students</li>
+          <li><b>Sean M. Boger Legacy Scholarship</b>$1,000 awards, created with Jordan Boger</li>
+          <li><b>The HBCU Experience Project</b>Student survey plus $500 photographer microgrants at JSU and NC A&amp;T</li>
+          <li><b>LOUD in the Hallways</b>Student voice and media</li>
+          <li><b>FAIR Changemakers Fund</b>Micro-grants for youth-led projects</li>
+        </ul>
+      </div>
+    </div>
+    <div class="impact">
+      <div><strong>$2,810</strong><span>Raised from 96 donors for the 2020 mural, past a $2,500 goal</span></div>
+      <div><strong>123 + 60</strong><span>Boger Scholarship applications in rounds 1 and 2; round 1 average GPA 4.42</span></div>
+      <div><strong>35</strong><span>U.S. states and territories applying, plus D.C., the Philippines, the Bahamas and West Africa</span></div>
+      <div><strong>4</strong><span>Boger Legacy Scholars so far: Samantha Peralta, Makenzi Henderson, Isaiah Thomas, Whitney Griffis</span></div>
+    </div>
+    <div class="photos2">
+      <img src="img/scholarship.jpg" alt="Zhane presenting a $500 Bessie Armstrong Justice Scholarship check to a student" loading="lazy">
+      <img src="img/mural-site.jpg" alt="Zhane speaking at the site where the mural was planned, FAIR5 video" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="honors" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Leadership and honors</h2>
+    <p class="lede" style="margin-top:12px">Proof that purpose requires work, not just words.</p>
+    <div class="honors" id="honorList"></div>
+  </div>
+</section>
+
+<section class="band" id="press">
+  <div class="wrap">
+    <h2>In the news</h2>
+    <ul class="press" id="pressList"></ul>
+  </div>
+</section>
+
+<section class="band" id="watch" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Watch and listen</h2>
+    <div class="vids" id="vidList"></div>
+  </div>
+</section>
+
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="gal-head">
+      <h2>Moments</h2>
+      <div class="arrows"><button type="button" data-go="gal" data-dir="-1" aria-label="Previous photos">←</button><button type="button" data-go="gal" data-dir="1" aria-label="Next photos">→</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery, scroll sideways"></div>
+  </div>
+</section>
+
+<section class="band blue" id="connect">
+  <div class="wrap close">
+    <div>
+      <h2>Let's build together</h2>
+      <p class="lede">For speaking, partnerships, education policy work or FAIR's programs, reach out on any of these. To invest in students directly, give to one of FAIR's campaigns.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/zhanemccorvey">LinkedIn</a>
+        <a href="https://www.instagram.com/zhanemccorvey/">@zhanemccorvey</a>
+        <a href="https://www.instagram.com/fair_foundation/">@fair_foundation</a>
+        <a href="https://www.fairfoward.org/">fairfoward.org</a>
+        <a href="https://www.fairfoward.org/about-our-founder">Founder page</a>
+      </div>
+    </div>
+    <div class="give">
+      <a href="https://www.zeffy.com/en-US/peer-to-peer/fair-5-5-years-5-stories-dollar25k"><b>FAIR5: $25K in 5 Years</b><span>Scholarships, capacity and FAIR's next five years</span></a>
+      <a href="https://www.zeffy.com/en-US/donation-form/armstrong-leadership-and-legacy-fund"><b>Armstrong Leadership &amp; Legacy Fund</b><span>Scholarships for the next generation of leaders</span></a>
+      <a href="https://www.zeffy.com/en-US/donation-form/homecoming-stories-an-alumni-giving-campaign"><b>The HBCU Experience Project</b><span>$1,000 funds two student photographer microgrants</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Zhane McCorvey · Maple Heights, OH · Jackson, MS · Ann Arbor, MI</span><span>Forever a Tiger. Now a little Blue.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const years=[
+ ["2019",[["February","Gives feedback at a Maple Heights school board strategic-plan session as a ninth grader."],["May 20","Proposes S.A.F.E. (Safe And Fun Environment), a summer program for ages 10 to 18, to the Board of Education."]]],
+ ["2020",[["August 26","Launches a GoFundMe for Black Lives Matter murals in Maple Heights; 96 donors give $2,810."],["August 30","FAIR is incorporated as an Ohio nonprofit; announced September 1."],["November","Unveils FAIR's Lady Justice logo and brand."]]],
+ ["2021",[["April 26","Honored by the Maple Heights board after being elected Educators Rising National Student President for 2021–22."],["August 19","Quoted by Cleveland 19 on the need for Black male teachers."],["Fall","Senior class president; profiled in The Herald for founding FAIR."],["November","Guest on the Get Me Hip youth talk show."],["December","Speaks at the Metro Cleveland Alliance of Black School Educators."]]],
+ ["2022",[["June","Opens the Educators Rising National Conference in Washington, D.C.; Ethical Dilemma team places 7th in the nation."],["Summer","Awards FAIR's first scholarship, the Bessie Armstrong Justice Scholarship."],["Fall","Starts at Jackson State University; joins SGA and becomes NAACP Political Action Chair."]]],
+ ["2023",[["Internship","Interns in the office of Congresswoman Shontel Brown."],["2023–24","Serves as NAACP 1st Vice President at Jackson State."]]],
+ ["2024",[["August","Named a White House Initiative HBCU Scholar, one of two from Jackson State."],["September","One of 70 youth leaders, from nearly 500 applicants, at the Allstate Foundation National Youth Service Summit in Chicago."]]],
+ ["2025",[["March–October","Social media and communications intern for the Las Vegas HBCU Classic through the DREAM Foundation."],["Summer","TRIO debate team places 2nd at the SAEOPP regional competition."],["August","First Sean M. Boger Legacy Scholars named; FAIR5 campaign launches for FAIR's fifth year."],["2025","FAIR named an Allstate Foundation Changemaker Grantee."],["October","SGA Chief of Staff, welcomed by Mississippi's IHL board."]]],
+ ["2026",[["April","Jackson State University Student Hall of Fame; completes student teaching and a B.S. in Social Science Education."],["July–August","Boger Scholarship round 2 draws applicants from 35 states and territories; two more scholars named."],["August 31","Featured in the 18th Edition of Who's Who in Black Cleveland."],["September","Begins the M.A. in Social Impact Leadership at Michigan, inaugural cohort."],["October","Named an HBCUniverse 30 Under 30 honoree in Community & Impact."],["Fall","Launches The HBCU Experience Project at JSU and NC A&T."]]]
+];
+document.getElementById('tl').innerHTML=years.map(([y,items])=>`<div class="year"><h3>${y}</h3><ul>${items.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+
+const honors=[
+ ["Recognition",[["HBCUniverse 30 Under 30, Community & Impact","2026"],["Who's Who in Black Cleveland, 18th Edition","2026"],["Jackson State University Student Hall of Fame","2026"],["White House HBCU Scholar","2024–25"],["Allstate Foundation Changemaker Grantee (FAIR)","2025"]]],
+ ["Leadership",[["Founder & Executive Director, FAIR","2020–"],["JSU Student Government Association: Freshman Programming, Secretary of Treasury, Senator at Large, Chief of Staff","2022–26"],["NAACP 1st Vice President","2023–24"],["NAACP Political Action Chair","2022–23"],["Men of Excellence","2022–25"],["Resident Assistant","2024–26"],["Educators Rising National Student President","2021–22"]]],
+ ["Academic",[["7× Dean's List Scholar",""],["TRIO Ambassador; TRIO debate team, 2nd at SAEOPP regionals","2025"],["Co-creator, Scholar Vision",""],["Writer, Blue & White Flash",""]]],
+ ["Policy & advocacy",[["Intern, Congresswoman Shontel Brown",""],["Hollis Watkins Social Justice Fellow, One Voice",""],["Education policy consultant and advocate",""],["National 250 Bureau member",""],["Treasurer, JSU College Democrats",""]]],
+ ["Service & community",[["Creator, Stop Telling Your Momma Business (STYMB), uplifting single-parent households",""],["Allstate Foundation Changemaker","2024"],["Next Gen Leadership Site Director, Greater Cleveland Neighborhood Connection",""],["People & Culture Fellow, Our Turn",""],["Host, “Balance & Boundaries” workshop",""],["Board member, Youth Advocates For Change",""]]],
+ ["Speaking",[["Mississippi State Capitol",""],["United States Congress",""],["State of Black Learning Conference",""],["National speaker: Navigating the Black Student Experience in Today's America",""],["Allstate Foundation National Youth Service Summit, Chicago","2024"],["Metro Cleveland Alliance of Black School Educators","2021"]]]
+];
+document.getElementById('honorList').innerHTML=honors.map(([h,items])=>`<section><h3>${esc(h)}</h3><ul>${items.map(([t,y])=>`<li>${esc(t)}${y?` <span>· ${esc(y)}</span>`:''}</li>`).join('')}</ul></section>`).join('');
+
+const press=[
+ ["Aug 14, 2025","HBCU Legends on Sports Illustrated","Las Vegas HBCU Classic partners with DREAM Foundation, announces interns","https://www.si.com/college/hbcu/football/las-vegas-hbcu-classic-partners-with-dream-foundation"],
+ ["Jul 10, 2025","Our Mississippi Home","Jackson State TRIO programs win seven awards at regional competition","https://ourmshome.com/jackson-state-trio-programs-win-seven-awards-at-regional-competition/"],
+ ["Nov 30, 2024","Jackson Advocate","JSU's McCorvey joins nation's top changemakers at the Allstate Foundation National Youth Service Summit","https://jacksonadvocateonline.com/jsus-mccorvey-joins-nations-top-changemakers-at-the-allstate-foundation-national-youth-service-summit/"],
+ ["Aug 26, 2024","Jackson Advocate","McCorvey, Johnson named JSU's 2024 HBCU White House Scholars","https://jacksonadvocateonline.com/mccorvey-johnson-named-jsus-2024-hbcu-white-house-scholars/"],
+ ["Oct 2021","The Herald, Maple Heights High School","McCorvey creates non-profit","https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3578/Mhcs/0b75145e-befe-46ac-80b7-e926eae72029/The_Herald_October_2021_Edition_.pdf"],
+ ["Aug 19, 2021","Cleveland 19 (WOIO)","Black male teachers in Cleveland-area schools call for more diversity in local education system","https://www.cleveland19.com/2021/08/19/black-male-teachers-cleveland-area-schools-call-more-diversity-local-education-system/"],
+ ["Apr 26, 2021","Maple Heights Board of Education","Board recognizes Zhane McCorvey as National President of Educators Rising","https://s3.amazonaws.com/scschoolfiles/2456/minutes_04-26-21_boe.pdf"],
+ ["Board page","Youth Advocates For Change","Board of Directors profile","https://youthadvocatesforchange.org/board-of-directors"]
+];
+document.getElementById('pressList').innerHTML=press.map(([d,o,t,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a><p>${esc(o)}</p></div></li>`).join('');
+
+const vids=[
+ ["FAIR5: five years of FAIR","2025 · FAIR's YouTube","https://www.youtube.com/watch?v=FjlbMvblmP8","img/mural-site.jpg"],
+ ["Educators Rising National President","2021 · Ohio Department of Education","https://www.youtube.com/watch?v=osNr2xAkzmg","img/edrising.jpg"],
+ ["It Only Takes One Teacher","2021 · Educators Rising","https://www.youtube.com/watch?v=iLs0hoMx-Ro","img/classroom.jpg"],
+ ["Teachers Who Look Like Me","2021 · Educators Rising","https://www.youtube.com/watch?v=NvWty_T0ULk","img/students.jpg"],
+ ["Get Me Hip Youth Talk Show, episode 2","2021 · my segment starts at 10:05","https://www.youtube.com/watch?v=-b37b06LnAI&t=605s","img/getmehip.jpg"],
+ ["Introducing FAIR's logo and brand","November 2020","https://www.youtube.com/watch?v=jxhXwWwO0Os","img/fair-logo.jpg"]
+];
+document.getElementById('vidList').innerHTML=vids.map(([t,m,u,i])=>`<a class="vid" href="${esc(u)}"><div class="th"><img src="${esc(i)}" alt="" loading="lazy"></div><h3>${esc(t)}</h3><p>${esc(m)}</p></a>`).join('');
+
+const gal=[
+ ["halloffame.jpg","Jackson State University Student Hall of Fame, 2026"],
+ ["cap.jpg","Class of 2026, B.S. Social Science Education"],
+ ["students.jpg","My student-teaching class, 6B"],
+ ["umich.jpg","Inaugural Social Impact Leadership cohort, University of Michigan"],
+ ["allstate.jpg","Allstate Foundation National Youth Service Summit, Chicago, 2024"],
+ ["trio.jpg","Jackson State TRIO, 2nd place in debate, 2025"],
+ ["selfie.jpg","Bessie Armstrong Justice Scholarship celebration"],
+ ["boger-map.jpg","Where Boger Scholarship applicants come from"],
+ ["map.jpg","Teaching history, 2026"],
+ ["headshot.jpg","Founder & President, FAIR"]
+];
+document.getElementById('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${esc(f)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+
+const scroller=(el,dir)=>{const first=el.firstElementChild;const step=first?first.getBoundingClientRect().width+16:300;el.scrollBy({left:dir*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>scroller(document.getElementById(b.dataset.go),+b.dataset.dir)));
+['tl','gal'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();scroller(el,1)}if(e.key==='ArrowLeft'){e.preventDefault();scroller(el,-1)}})});
+}
+</script>
+</body>
+</html>
