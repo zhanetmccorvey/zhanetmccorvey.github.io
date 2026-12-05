@@ -132,6 +132,9 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .social a{border:2px solid #fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:15px}
 .social a:hover{background:#fff;color:var(--deep)}
+.book{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:24px;padding:0 26px;border-radius:999px;background:#fff;color:var(--deep)!important;font-weight:800;font-size:17px;text-decoration:none;max-width:340px}
+.book:hover{background:var(--gold)}
+.honors .speak{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--rust)}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.film,.about,.fair,.close{grid-template-columns:minmax(0,1fr)}.about figure{max-width:520px}}
@@ -301,6 +304,7 @@ nav.top .wrap{padding:8px 0;gap:0}
     <div>
       <h2>Let's build together</h2>
       <p class="lede">For speaking, partnerships, education policy work or FAIR's programs, reach out on any of these. To invest in students directly, give to one of FAIR's campaigns.</p>
+      <a class="book" href="https://docs.google.com/forms/d/e/1FAIpQLSdVO3hW2-AcRg24HGFS88pCKShE9Ej5pDDHADJYnJsT9L0bwg/viewform">Book me to speak</a>
       <div class="social">
         <a href="https://www.linkedin.com/in/zhanemccorvey">LinkedIn</a>
         <a href="https://www.instagram.com/zhanemccorvey/">@zhanemccorvey</a>
@@ -343,6 +347,8 @@ const honors=[
  ["Speaking",[["Mississippi State Capitol",""],["United States Congress",""],["State of Black Learning Conference",""],["National speaker: Navigating the Black Student Experience in Today's America",""],["Allstate Foundation National Youth Service Summit, Chicago","2024"],["Metro Cleveland Alliance of Black School Educators","2021"]]]
 ];
 document.getElementById('honorList').innerHTML=honors.map(([h,items])=>`<section><h3>${esc(h)}</h3><ul>${items.map(([t,y])=>`<li>${esc(t)}${y?` <span>· ${esc(y)}</span>`:''}</li>`).join('')}</ul></section>`).join('');
+
+{const sp=[...document.querySelectorAll('#honorList section')].find(s=>s.querySelector('h3').textContent==='Speaking');if(sp)sp.insertAdjacentHTML('beforeend','<a class="speak" href="https://docs.google.com/forms/d/e/1FAIpQLSdVO3hW2-AcRg24HGFS88pCKShE9Ej5pDDHADJYnJsT9L0bwg/viewform">Book me to speak →</a>')}
 
 const press=[
  ["Aug 14, 2025","HBCU Legends on Sports Illustrated","Las Vegas HBCU Classic partners with DREAM Foundation, announces interns","https://www.si.com/college/hbcu/football/las-vegas-hbcu-classic-partners-with-dream-foundation"],
