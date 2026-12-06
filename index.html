@@ -350,6 +350,9 @@ document.getElementById('honorList').innerHTML=honors.map(([h,items])=>`<section
 
 {const sp=[...document.querySelectorAll('#honorList section')].find(s=>s.querySelector('h3').textContent==='Speaking');if(sp)sp.insertAdjacentHTML('beforeend','<a class="speak" href="https://docs.google.com/forms/d/e/1FAIpQLSdVO3hW2-AcRg24HGFS88pCKShE9Ej5pDDHADJYnJsT9L0bwg/viewform">Book me to speak →</a>')}
 
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
+
 const press=[
  ["Aug 14, 2025","HBCU Legends on Sports Illustrated","Las Vegas HBCU Classic partners with DREAM Foundation, announces interns","https://www.si.com/college/hbcu/football/las-vegas-hbcu-classic-partners-with-dream-foundation"],
  ["Jul 10, 2025","Our Mississippi Home","Jackson State TRIO programs win seven awards at regional competition","https://ourmshome.com/jackson-state-trio-programs-win-seven-awards-at-regional-competition/"],
