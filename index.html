@@ -96,8 +96,17 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .impact span{display:block;font-size:14.5px;color:var(--mute);margin-top:8px;line-height:1.4}
 .photos2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .photos2 img{border-radius:12px;width:100%;height:100%;max-height:340px;object-fit:cover}
-.honors{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px 28px;margin-top:28px}
-.honors section{border-top:2px solid var(--ink);padding-top:12px}
+.honors{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:28px;max-width:860px}
+.honors details{border-top:1px solid var(--ink)}
+.honors details:last-child{border-bottom:1px solid var(--ink)}
+.honors summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 0}
+.honors summary::-webkit-details-marker{display:none}
+.honors summary h3{margin:0}
+.honors summary .ct{margin-left:auto;font-size:13px;color:var(--mute)}
+.honors summary::after{content:"+";width:24px;text-align:center;font-size:24px;line-height:1;color:var(--rust)}
+.honors details[open] summary::after{content:"\2212"}
+.honors summary:hover h3{text-decoration:underline;text-underline-offset:4px}
+.honors details ul{padding-bottom:14px}
 .honors h3{font-size:17px;color:var(--rust);margin-bottom:8px}
 .honors ul{margin:0;padding:0;list-style:none}
 .honors li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
@@ -349,9 +358,9 @@ const honors=[
  ["Service & community",[["Creator, Stop Telling Your Momma Business (STYMB), uplifting single-parent households",""],["Allstate Foundation Changemaker","2024"],["Next Gen Leadership Site Director, Greater Cleveland Neighborhood Connection",""],["People & Culture Fellow, Our Turn",""],["Host, “Balance & Boundaries” workshop",""],["Board member, Youth Advocates For Change",""]]],
  ["Speaking",[["Mississippi State Capitol",""],["United States Congress",""],["State of Black Learning Conference",""],["National speaker: Navigating the Black Student Experience in Today's America",""],["Allstate Foundation National Youth Service Summit, Chicago","2024"],["Metro Cleveland Alliance of Black School Educators","2021"]]]
 ];
-document.getElementById('honorList').innerHTML=honors.map(([h,items])=>`<section><h3>${esc(h)}</h3><ul>${items.map(([t,y])=>`<li>${esc(t)}${y?` <span>· ${esc(y)}</span>`:''}</li>`).join('')}</ul></section>`).join('');
+document.getElementById('honorList').innerHTML=honors.map(([h,items])=>`<details><summary><h3>${esc(h)}</h3><span class="ct">${items.length}</span></summary><ul>${items.map(([t,y])=>`<li>${esc(t)}${y?` <span>· ${esc(y)}</span>`:''}</li>`).join('')}</ul></details>`).join('');
 
-{const sp=[...document.querySelectorAll('#honorList section')].find(s=>s.querySelector('h3').textContent==='Speaking');if(sp)sp.insertAdjacentHTML('beforeend','<a class="speak" href="https://docs.google.com/forms/d/e/1FAIpQLSdVO3hW2-AcRg24HGFS88pCKShE9Ej5pDDHADJYnJsT9L0bwg/viewform">Book me to speak →</a>')}
+{const sp=[...document.querySelectorAll('#honorList details')].find(s=>s.querySelector('h3').textContent==='Speaking');if(sp)sp.insertAdjacentHTML('beforeend','<a class="speak" href="https://docs.google.com/forms/d/e/1FAIpQLSdVO3hW2-AcRg24HGFS88pCKShE9Ej5pDDHADJYnJsT9L0bwg/viewform">Book me to speak →</a>')}
 
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
