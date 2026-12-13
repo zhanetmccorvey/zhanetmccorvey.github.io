@@ -160,6 +160,15 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .mtrack small{font-size:11px;color:var(--mute);margin-top:5px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto;row-gap:10px}.mtrack li[aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}.pause{display:none}}
 @media(max-width:600px){.mtrack li{padding:6px 24px}.mtrack{animation-duration:38s}}
+.tlouter>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.tlouter>summary::-webkit-details-marker{display:none}
+.tlouter>summary:focus-visible{outline:3px solid var(--gold);outline-offset:8px}
+.tlbtn{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;transition:background .2s}
+.tlbtn::before{content:"+";font:400 32px/1 sans-serif;color:#fff}
+.tlouter>summary:hover .tlbtn{background:rgba(255,255,255,.14)}
+.tlouter[open] .tlbtn{background:#fff}
+.tlouter[open] .tlbtn::before{content:"\2212";color:var(--deep)}
+.tl-tools{display:flex;justify-content:flex-end;margin:32px 0 10px}
 .tlall{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:800 14px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.04em;cursor:pointer}
 .tlall:hover,.tlall[aria-pressed=true]{background:#fff;color:var(--deep)}
 .yracc details{border-top:1px solid rgba(255,255,255,.3)}
@@ -288,11 +297,11 @@ nav.top .wrap{padding:8px 0;gap:0}
 
 <section class="band blue" id="timeline">
   <div class="wrap">
-    <div class="tl-head">
-      <div><h2>The timeline</h2><p class="lede" style="margin:10px 0 0">From a school board microphone to a national stage. Open a year.</p></div>
-      <button type="button" class="tlall" id="tlAll" aria-pressed="false">Open all</button>
-    </div>
-    <div class="yracc" id="tl"></div>
+    <details class="tlouter" id="tlOuter">
+      <summary><div><h2>The timeline</h2><p class="lede" style="margin:10px 0 0">From a school board microphone to a national stage, year by year.</p></div><span class="tlbtn" aria-hidden="true"></span></summary>
+      <div class="tl-tools"><button type="button" class="tlall" id="tlAll" aria-pressed="false">Open all</button></div>
+      <div class="yracc" id="tl"></div>
+    </details>
   </div>
 </section>
 
@@ -409,7 +418,8 @@ acc.innerHTML=years.slice().reverse().map(([y,items],i)=>`<details${i===0?' open
 const all=document.getElementById('tlAll'),D=[...acc.querySelectorAll('details')];
 const sync=()=>{const o=D.every(d=>d.open);all.textContent=o?'Close all':'Open all';all.setAttribute('aria-pressed',o)};
 all.addEventListener('click',()=>{const o=!D.every(d=>d.open);D.forEach(d=>d.open=o);sync()});
-D.forEach(d=>d.addEventListener('toggle',sync));sync()}
+D.forEach(d=>d.addEventListener('toggle',sync));sync();
+const outer=document.getElementById('tlOuter');document.querySelectorAll('a[href="#timeline"]').forEach(l=>l.addEventListener('click',()=>{outer.open=true}));if(location.hash==='#timeline')outer.open=true}
 {const tr=document.getElementById('mtrack');if(tr){tr.insertAdjacentHTML('beforeend',tr.innerHTML.replace(/<li/g,'<li aria-hidden="true"'));const lp=document.getElementById('lpause'),lg=document.getElementById('logos');lp.addEventListener('click',()=>{const p=lg.classList.toggle('paused');lp.textContent=p?'Play':'Pause';lp.setAttribute('aria-pressed',p)})}}
 
 const honors=[
