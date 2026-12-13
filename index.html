@@ -81,6 +81,16 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;padding:0 max(5vw,18px);m
 .creds li{padding:20px 24px 4px 0;font-size:14px;line-height:1.45;color:var(--sub)}
 .creds b{display:block;font:600 19px/1.2 var(--serif);color:var(--ink);margin-bottom:4px;font-size:21px}
 
+.logos{display:grid;gap:30px;margin-top:clamp(36px,4vw,56px);padding-top:30px;border-top:1px solid var(--line)}
+.lg{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px 24px;align-items:center}
+.lt{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin:0}
+.lg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px}
+.lg li{display:flex;flex-direction:column;align-items:center}
+.lg img{height:var(--h,32px);width:auto;max-width:220px;filter:brightness(0);opacity:.72}
+.lg .nm{font:500 19px/1.2 var(--serif);color:var(--sub)}
+.lg small{font-size:11px;color:var(--sub);margin-top:5px;letter-spacing:.02em}
+@media(max-width:600px){.lg{grid-template-columns:minmax(0,1fr)}.lg ul{gap:18px 30px}.lg img{max-width:170px}}
+
 /* philosophy */
 .philo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px)}
 .philo h2{font-size:clamp(42px,5.4vw,72px)}
@@ -276,6 +286,24 @@ footer .q{font:italic 500 19px/1.3 var(--serif);color:var(--on)}
       <li><b>Jackson State University</b>B.S. in Social Science Education, 2026</li>
       <li><b>White House HBCU Scholar</b>2024–25</li>
     </ul>
+    <div class="logos">
+      <div class="lg"><p class="lt">Worked with</p><ul>
+        <li><img src="img/logos/allstate.png" alt="The Allstate Foundation" style="--h:26px" loading="lazy"><small>The Allstate Foundation</small></li>
+        <li><img src="img/logos/oak-view-group.png" alt="Oak View Group" style="--h:36px" loading="lazy"></li>
+        <li><img src="img/logos/umich.png" alt="University of Michigan" style="--h:22px" loading="lazy"></li>
+        <li><img src="img/logos/jsu.png" alt="Jackson State University" style="--h:36px" loading="lazy"></li>
+        <li><img src="img/logos/educators-rising.png" alt="Educators Rising" style="--h:44px" loading="lazy"></li>
+        <li class="nm">White House Initiative on HBCUs</li>
+        <li class="nm">Office of Congresswoman Shontel Brown</li>
+        <li class="nm">Las Vegas HBCU Classic</li>
+      </ul></div>
+      <div class="lg"><p class="lt">Featured in</p><ul>
+        <li class="nm">HBCU Legends on Sports Illustrated</li>
+        <li><img src="img/logos/jackson-advocate.png" alt="Jackson Advocate" style="--h:36px" loading="lazy"></li>
+        <li class="nm">Cleveland 19</li>
+        <li><img src="img/logos/our-mississippi-home.png" alt="Our Mississippi Home" style="--h:34px" loading="lazy"></li>
+      </ul></div>
+    </div>
   </div>
 </header>
 
