@@ -81,15 +81,21 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;padding:0 max(5vw,18px);m
 .creds li{padding:20px 24px 4px 0;font-size:14px;line-height:1.45;color:var(--sub)}
 .creds b{display:block;font:600 19px/1.2 var(--serif);color:var(--ink);margin-bottom:4px;font-size:21px}
 
-.logos{display:grid;gap:30px;margin-top:clamp(36px,4vw,56px);padding-top:30px;border-top:1px solid var(--line)}
-.lg{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px 24px;align-items:center}
+.logos{margin-top:clamp(36px,4vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
 .lt{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin:0}
-.lg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px}
-.lg li{display:flex;flex-direction:column;align-items:center}
-.lg img{height:var(--h,32px);width:auto;max-width:220px;filter:brightness(0);opacity:.72}
-.lg .nm{font:500 19px/1.2 var(--serif);color:var(--sub)}
-.lg small{font-size:11px;color:var(--sub);margin-top:5px;letter-spacing:.02em}
-@media(max-width:600px){.lg{grid-template-columns:minmax(0,1fr)}.lg ul{gap:18px 30px}.lg img{max-width:170px}}
+.pause{background:none;border:1px solid var(--line);color:var(--sub);font:500 12px/1 var(--sans);min-height:44px;padding:0 16px;cursor:pointer}
+.pause:hover{border-color:var(--ink);color:var(--ink)}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:mq 48s linear infinite}
+.mq:hover .track,.logos.paused .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.track li{flex:none;padding:6px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}
+.lo{display:block;height:var(--h);aspect-ratio:var(--r);background:#45423e;-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+.track .nm{font:500 20px/1.2 var(--serif);color:#45423e;white-space:nowrap}
+.track small{font-size:11px;color:var(--sub);margin-top:5px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;row-gap:10px}.track li[aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}.pause{display:none}}
+@media(max-width:600px){.track li{padding:6px 24px}.track{animation-duration:38s}}
 
 /* philosophy */
 .philo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,110px)}
@@ -286,22 +292,21 @@ footer .q{font:italic 500 19px/1.3 var(--serif);color:var(--on)}
       <li><b>Jackson State University</b>B.S. in Social Science Education, 2026</li>
       <li><b>White House HBCU Scholar</b>2024–25</li>
     </ul>
-    <div class="logos">
-      <div class="lg"><p class="lt">Worked with</p><ul>
-        <li><img src="img/logos/allstate.png" alt="The Allstate Foundation" style="--h:26px" loading="lazy"><small>The Allstate Foundation</small></li>
-        <li><img src="img/logos/oak-view-group.png" alt="Oak View Group" style="--h:36px" loading="lazy"></li>
-        <li><img src="img/logos/umich.png" alt="University of Michigan" style="--h:22px" loading="lazy"></li>
-        <li><img src="img/logos/jsu.png" alt="Jackson State University" style="--h:36px" loading="lazy"></li>
-        <li><img src="img/logos/educators-rising.png" alt="Educators Rising" style="--h:44px" loading="lazy"></li>
+    <div class="logos" id="logos">
+      <div class="lhead"><p class="lt">Worked with &amp; featured in</p><button class="pause" type="button" id="lpause" aria-pressed="false">Pause</button></div>
+      <div class="mq"><ul class="track" id="track" aria-label="Organizations I have worked with and been featured in">
+        <li><span class="lo" role="img" aria-label="The Allstate Foundation" style="--h:26px;--r:134/30;--u:url(img/logos/allstate.png)"></span><small>The Allstate Foundation</small></li>
         <li class="nm">White House Initiative on HBCUs</li>
-        <li class="nm">Office of Congresswoman Shontel Brown</li>
-        <li class="nm">Las Vegas HBCU Classic</li>
-      </ul></div>
-      <div class="lg"><p class="lt">Featured in</p><ul>
+        <li><span class="lo" role="img" aria-label="Oak View Group" style="--h:36px;--r:500/187;--u:url(img/logos/oak-view-group.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="Jackson Advocate" style="--h:36px;--r:1264/570;--u:url(img/logos/jackson-advocate.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="University of Michigan" style="--h:22px;--r:1541/161;--u:url(img/logos/umich.png)"></span></li>
         <li class="nm">HBCU Legends on Sports Illustrated</li>
-        <li><img src="img/logos/jackson-advocate.png" alt="Jackson Advocate" style="--h:36px" loading="lazy"></li>
+        <li><span class="lo" role="img" aria-label="Jackson State University" style="--h:36px;--r:444/138;--u:url(img/logos/jsu.png)"></span></li>
+        <li class="nm">Office of Congresswoman Shontel Brown</li>
+        <li><span class="lo" role="img" aria-label="Our Mississippi Home" style="--h:34px;--r:1500/446;--u:url(img/logos/our-mississippi-home.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="Educators Rising" style="--h:44px;--r:1450/700;--u:url(img/logos/educators-rising.png)"></span></li>
         <li class="nm">Cleveland 19</li>
-        <li><img src="img/logos/our-mississippi-home.png" alt="Our Mississippi Home" style="--h:34px" loading="lazy"></li>
+        <li class="nm">Las Vegas HBCU Classic</li>
       </ul></div>
     </div>
   </div>
@@ -566,6 +571,8 @@ const gal=[
 ];
 $('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${esc(f)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
+const tr=$('track');tr.insertAdjacentHTML('beforeend',tr.innerHTML.replace(/<li/g,'<li aria-hidden="true"'));
+const lp=$('lpause'),lg=$('logos');lp.addEventListener('click',()=>{const p=lg.classList.toggle('paused');lp.textContent=p?'Play':'Pause';lp.setAttribute('aria-pressed',p)});
 const btn=$('menuBtn'),links=$('navLinks');
 btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
