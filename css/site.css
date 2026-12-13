@@ -188,7 +188,8 @@ nav.top .wrap{padding:8px 0;gap:0}
 .mark{display:none}
 .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;width:100%;padding:0 12px}
 .links::-webkit-scrollbar{display:none}
-.links a{flex:none;font-size:15px;padding:10px 10px;min-height:44px;display:flex;align-items:center}
+.links a{flex:none;font-size:14.5px;padding:10px 6px;min-height:44px;display:flex;align-items:center}
+.links{justify-content:space-between}
 .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cta .btn{justify-content:center;padding:0 10px;font-size:15px}
 .film>div{order:-1}
