@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171717">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Zhane McCorvey","url":"https://zhanetmccorvey.github.io/","image":"https://zhanetmccorvey.github.io/img/portrait.jpg","jobTitle":"Founder and Executive Director","worksFor":{"@type":"NGO","name":"FAIR (Facing American Inequalities Responsibly)","url":"https://www.fairfoward.org/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Jackson State University"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Michigan"},"homeLocation":{"@type":"Place","name":"Maple Heights, Ohio"},"knowsAbout":["Social impact strategy","Philanthropy","Corporate social responsibility","Strategic partnerships","Educational equity","Higher education"],"award":["HBCUniverse 30 Under 30, Community & Impact (2026)","Jackson State University Student Hall of Fame (2026)","White House HBCU Scholar (2024–25)"],"sameAs":["https://www.linkedin.com/in/zhanemccorvey","https://www.instagram.com/zhanemccorvey/","https://www.fairfoward.org/about-our-founder"]}
+{"@context":"https://schema.org","@type":"Person","name":"Zhane McCorvey","url":"https://zhanetmccorvey.github.io/","image":"https://zhanetmccorvey.github.io/img/portrait.jpg","jobTitle":"Founder and Executive Director","worksFor":{"@type":"NGO","name":"FAIR (Facing American Inequalities Responsibly)","url":"https://www.fairfoward.org/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Jackson State University"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Michigan"},"homeLocation":{"@type":"Place","name":"Maple Heights, Ohio"},"knowsAbout":["Social impact strategy","Philanthropy","Corporate social responsibility","Strategic partnerships","Educational equity","Higher education"],"award":["HBCUniverse 30 Under 30, Community & Impact (2026)","Jackson State University Student Hall of Fame (2026)","White House HBCU Scholar (2024–25)"],"sameAs":["https://www.linkedin.com/in/zhanemccorvey","https://www.instagram.com/zhanemccorvey/","https://www.fairfoward.org/about-our-founder","https://zhanemccorvey.substack.com"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,6 +207,17 @@ details.chron[open] summary::after{content:"–"}
 .vid .th::after{content:"";position:absolute;left:16px;bottom:16px;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--on)}
 .vid h4{font:500 21px/1.2 var(--serif);margin:14px 0 4px}
 .vid p{font-size:13.5px;color:var(--sub);margin:0}
+
+.writing{margin-top:clamp(56px,7vw,96px)}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:18px}
+.wh .book{margin-top:0}
+.posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.posts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.posts time{font-size:13.5px;color:var(--sub);padding-top:8px;white-space:nowrap}
+.posts a{font:500 clamp(24px,2.4vw,32px)/1.2 var(--serif);text-decoration:none}
+.posts a:hover{color:var(--wine);text-decoration:underline}
+.posts p{margin:8px 0 0;color:var(--sub);font-size:15.5px}
+@media(max-width:760px){.posts li{grid-template-columns:minmax(0,1fr);gap:4px}}
 
 /* engage */
 .engage{max-width:900px}
@@ -433,6 +444,10 @@ footer .q{font:italic 500 19px/1.3 var(--serif);color:var(--on)}
       </div>
     </div>
     <div class="views" id="viewList"></div>
+    <div class="writing">
+      <div class="wh"><h3>Writing</h3><a class="book" href="https://zhanemccorvey.substack.com">Subscribe on Substack →</a></div>
+      <ul class="posts" id="postList"></ul>
+    </div>
     <div class="cols">
       <div>
         <h3>Speaking</h3>
@@ -469,6 +484,7 @@ footer .q{font:italic 500 19px/1.3 var(--serif);color:var(--on)}
         <a href="https://www.instagram.com/fair_foundation/">FAIR on Instagram</a>
         <a href="https://www.fairfoward.org/">fairfoward.org</a>
         <a href="https://www.fairfoward.org/about-our-founder">Founder page</a>
+        <a href="https://zhanemccorvey.substack.com">Substack</a>
       </div>
     </div>
   </div>
@@ -537,6 +553,11 @@ $('viewList').innerHTML=views.map(([t,p,ls])=>`<article><h3>${esc(t)}</h3><p>${e
 
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}));
+
+const writing=[
+ ["Oct 1, 2026","The Framework that Changed My Impact: Life, Leadership and the Pursuit of Change. PT 1","A simple conversation on the 8th floor of the Administration tower of Jackson State University, that showed me the 8 people I am missing from my impact.","https://zhanemccorvey.substack.com/p/the-framework-that-changed-my-impact"]
+];
+$('postList').innerHTML=writing.map(([d,t,s,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a><p>${esc(s)}</p></div></li>`).join('');
 
 const press=[
  ["Aug 14, 2025","HBCU Legends on Sports Illustrated","Las Vegas HBCU Classic partners with DREAM Foundation, announces interns","https://www.si.com/college/hbcu/football/las-vegas-hbcu-classic-partners-with-dream-foundation"],
