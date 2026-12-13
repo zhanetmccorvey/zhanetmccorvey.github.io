@@ -20,7 +20,7 @@
     <a class="mark" href="index.html">Zhane McCorvey</a>
     <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="links" id="navLinks">
-      <a href="about.html">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#impact">Impact</a><a href="fair.html" aria-current="page">FAIR</a><a href="index.html#journey">Journey</a><a href="index.html#media">Media</a><a class="cta" href="index.html#contact">Contact</a>
+      <a href="about.html">About</a><a href="index.html#expertise">Expertise</a><a href="fair.html" aria-current="page">FAIR</a><a href="#initiatives">Initiatives</a><a href="#give">Give</a><a class="cta" href="index.html#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -32,68 +32,52 @@
       <img src="img/selfie.jpg" alt="Zhane with students at the Bessie Armstrong Justice Scholarship celebration">
     </div>
     <div>
-      <h1 style="font-size:clamp(52px,7vw,96px);margin-bottom:22px">FAIR</h1>
+      <p class="eb">Founded 2020 · Maple Heights, Ohio</p>
+      <h1 style="font-size:clamp(56px,8vw,112px);margin-bottom:22px">FAIR</h1>
       <p class="tag">Breaking the barriers of today for a better tomorrow.</p>
-      <p>Facing American Inequalities Responsibly is the 501(c)(3) I founded in Maple Heights, Ohio, in 2020, after the mural campaign. I lead it as Founder and Executive Director with a volunteer team and board. In 2025 FAIR was named an Allstate Foundation Changemaker Grantee.</p>
-      <div class="btns" style="margin-top:32px"><a class="btn solid" href="#give">Give</a><a class="btn" href="https://www.fairfoward.org/">fairfoward.org</a></div>
+      <p>Facing American Inequalities Responsibly is a 501(c)(3) that puts scholarships and micro-grants in students' hands. An Allstate Foundation Changemaker Grantee, 2025.</p>
+      <div class="btns" style="margin-top:36px"><a class="btn solid" href="#give">Give</a><a class="btn" href="https://www.fairfoward.org/">fairfoward.org</a></div>
     </div>
   </div>
 </header>
 
-<section class="band">
+<section class="band" id="initiatives">
   <div class="wrap">
-    <ul class="pillars">
-      <li><b>Educational equity</b><span>Every student deserves the education they need.</span></li>
-      <li><b>Micro-grants</b><span>Funding small projects by young changemakers.</span></li>
-      <li><b>Scholarships</b><span>Money that goes straight to students' pockets.</span></li>
-    </ul>
-
-    <div class="sec">
-      <h2>Programs</h2>
-      <ul class="progs">
-        <li><b>Bessie Armstrong Justice Scholarship</b>FAIR's first scholarship, named for my late grandmother</li>
-        <li><b>Armstrong Leadership &amp; Legacy Fund</b>Scholarships with mentors for HBCU students</li>
-        <li><b>Sean M. Boger Legacy Scholarship</b>$1,000 awards, created with Jordan Boger</li>
-        <li><b>The HBCU Experience Project</b>Student survey plus $500 photographer microgrants at JSU and NC A&amp;T</li>
-        <li><b>LOUD in the Hallways</b>Student voice and media</li>
-        <li><b>FAIR Changemakers Fund</b>Micro-grants for youth-led projects</li>
-      </ul>
+    <p class="eb">Signature initiatives</p>
+    <div class="head"><h2>Where the work shows.</h2><a class="more" href="https://www.fairfoward.org/">All programs at fairfoward.org</a></div>
+    <div class="cards">
+      <figure><img src="img/scholarship.jpg" alt="Zhane presenting a Bessie Armstrong Justice Scholarship check to a student" loading="lazy"><figcaption><b>Bessie Armstrong Justice Scholarship</b><span>FAIR's first scholarship, named for my late grandmother.</span></figcaption></figure>
+      <figure><img src="img/boger-map.jpg" alt="Map of the states Boger Scholarship applicants came from" loading="lazy" style="object-fit:contain;background:#fff"><figcaption><b>Sean M. Boger Legacy Scholarship</b><span>$1,000 awards, created with Jordan Boger.</span></figcaption></figure>
+      <figure><div class="ph">The HBCU<br>Experience Project</div><figcaption><b>The HBCU Experience Project</b><span>A student survey and paid student photographers at JSU and NC A&amp;T.</span></figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="band paper">
   <div class="wrap">
-    <div class="head"><h2>The Boger Scholarship, by the numbers</h2></div>
-    <div class="stats">
-      <div><strong>183</strong><span>Applications over two rounds</span></div>
-      <div><strong>2020</strong><span>Year FAIR was founded</span></div>
-      <div><strong>35</strong><span>U.S. states and territories, plus D.C., the Philippines, the Bahamas and West Africa</span></div>
-      <div><strong id="bogerCount">4</strong><span>Boger Legacy Scholars so far: <span id="bogerNames" style="display:inline;margin:0">Samantha Peralta, Makenzi Henderson, Isaiah Thomas, Whitney Griffis</span></span></div>
-      <div><strong>$2,810</strong><span>Raised from 96 donors for the 2020 mural campaign, past a $2,500 goal</span></div>
-      <div><strong>$1,000</strong><span>Each Boger Legacy Scholarship award</span></div>
-    </div>
-    <div class="gallery sec">
-      <img src="img/scholarship.jpg" alt="Zhane presenting a $500 Bessie Armstrong Justice Scholarship check to a student" loading="lazy">
-      <img src="img/boger-map.jpg" alt="Map of the states Boger Scholarship applicants came from" loading="lazy">
-      <img src="img/mural-site.jpg" alt="Zhane speaking at the site where the mural was planned, FAIR5 video" loading="lazy">
+    <p class="eb">Measured</p>
+    <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div><strong>183</strong><span>Boger Scholarship applications</span></div>
+      <div><strong>35</strong><span>States and territories</span></div>
+      <div><strong id="bogerCount">4</strong><span>Boger Legacy Scholars</span></div>
+      <div><strong>96</strong><span>First donors, 2020</span></div>
     </div>
   </div>
 </section>
 
 <section class="band dark" id="give">
   <div class="wrap">
-    <div class="head"><h2>Give</h2></div>
+    <p class="eb">Give</p>
+    <div class="head"><h2>Invest in students.</h2></div>
     <div class="give">
-      <a href="https://www.zeffy.com/en-US/peer-to-peer/fair-5-5-years-5-stories-dollar25k"><b>FAIR5: $25K in 5 years</b><span>Scholarships, capacity and FAIR's next five years.</span><em>Give</em></a>
-      <a href="https://www.zeffy.com/en-US/donation-form/armstrong-leadership-and-legacy-fund"><b>Armstrong Leadership &amp; Legacy Fund</b><span>Scholarships for the next generation of leaders.</span><em>Give</em></a>
+      <a href="https://www.zeffy.com/en-US/peer-to-peer/fair-5-5-years-5-stories-dollar25k"><b>FAIR5: $25K in 5 years</b><span>Scholarships and FAIR's next five years.</span><em>Give</em></a>
+      <a href="https://www.zeffy.com/en-US/donation-form/armstrong-leadership-and-legacy-fund"><b>Armstrong Leadership &amp; Legacy Fund</b><span>Scholarships with mentors for HBCU students.</span><em>Give</em></a>
       <a href="https://www.zeffy.com/en-US/donation-form/homecoming-stories-an-alumni-giving-campaign"><b>The HBCU Experience Project</b><span>$1,000 funds two student photographer microgrants.</span><em>Give</em></a>
     </div>
-    <div class="social" style="justify-content:flex-start"><a href="https://www.instagram.com/fair_foundation/">FAIR on Instagram</a><a href="https://www.fairfoward.org/">fairfoward.org</a><a href="https://www.youtube.com/watch?v=FjlbMvblmP8">Watch FAIR5</a></div>
   </div>
 </section>
 
-<footer><div class="wrap"><span class="q">“Never mess with the person with the pen.” Bessie Armstrong</span><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a></nav><span>© 2026 Zhane McCorvey</span></div></footer>
+<footer><div class="wrap"><span class="q">“Never mess with the person with the pen.” Bessie Armstrong</span><span>© 2026 Zhane McCorvey</span></div></footer>
 
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>

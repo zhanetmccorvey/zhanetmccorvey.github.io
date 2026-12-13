@@ -61,16 +61,19 @@ if(tabs&&panel&&J.length){
 
 /* Homepage: recognition and press, compact */
 put('recogList',group('Recognition').map(([t,y])=>`<li><b>${esc(t)}</b><span>${esc(y)}</span></li>`).join(''));
-put('pressMini',(D.press||[]).filter(([d,o],i,A)=>/\d{4}/.test(d)&&A.findIndex(x=>x[1]===o)===i).map(([d,o,t,u])=>`<li><a href="${esc(u)}" title="${esc(t)}"><b>${esc(o)}</b><span>${esc(d.slice(-4))}</span></a></li>`).join(''));
+put('pressMini',(D.press||[]).filter(([d,o],i,A)=>/\d{4}/.test(d)&&A.findIndex(x=>x[1]===o)===i).map(([d,o,t,u])=>`<a href="${esc(u)}" title="${esc(t)}">${esc(o.replace(/ \(.*\)$/,''))}</a>`).join(''));
 put('venueList',group('Speaking').slice(0,4).map(([t])=>`<li>${esc(t)}</li>`).join(''));
 put('gal',(D.gal||[]).map(([f,c])=>`<figure><img src="img/${esc(f)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join(''));
 
 /* About page */
 put('roleList',(D.roles||[]).map(([o,r,y])=>`<li><b>${esc(o)}</b><span>${esc(r)}</span>${y?`<time>${esc(y)}</time>`:''}</li>`).join(''));
-put('viewList',(D.views||[]).map(([t,p,ls])=>`<article><h3>${esc(t)}</h3><p>${esc(p)}</p><p class="src">${ls.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join(' · ')}</p></article>`).join(''));
+put('viewList',(D.views||[]).map(([t,p,ls])=>{const ext=ls.filter(([,u])=>/^https?:/.test(u));return `<article><h3>${esc(t)}</h3><p>${esc(p)}</p>${ext.length?`<p class="src">${ext.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join(' · ')}</p>`:''}</article>`}).join(''));
+put('roleLine',(D.roles||[]).map(([o,r,y])=>`<li><time>${esc(y||'')}</time><div><b>${esc(o)}</b><span>${esc(r)}</span></div></li>`).join(''));
+put('talkList',group('Speaking').map(([t,y])=>`<li>${esc(t)}${y?` <span style="color:var(--sub);font:400 13px var(--sans)">· ${esc(y)}</span>`:''}</li>`).join(''));
 put('postList',(D.writing||[]).map(([d,t,s,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a>${s?`<p>${esc(s)}</p>`:''}</div></li>`).join(''));
 put('honorList',(D.honors||[]).map(([h,items])=>`<section><h4>${esc(h)}</h4><ul>${items.map(item).join('')}</ul></section>`).join(''));
 put('chronList',(D.years||[]).slice().reverse().map(([y,items])=>`<div class="y"><h4>${esc(y)}</h4><ul>${items.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ul></div>`).join(''));
+put('pressShort',(D.press||[]).filter(([d])=>/\d{4}/.test(d)).map(([d,o,t,u])=>`<li><a href="${esc(u)}" style="text-decoration:none">${esc(t)}</a><span style="display:block;font:400 13px var(--sans);color:var(--sub);margin-top:4px">${esc(o)} · ${esc(d.slice(-4))}</span></li>`).join(''));
 put('pressList',(D.press||[]).map(([d,o,t,u])=>`<li><time>${esc(d)}</time><div><a href="${esc(u)}">${esc(t)}</a><p>${esc(o)}</p></div></li>`).join(''));
 put('vidList',(D.vids||[]).map(([t,m,u,i])=>`<a class="vid" href="${esc(u)}"><div class="th"><img src="${esc(i)}" alt="" loading="lazy"></div><h4>${esc(t)}</h4><p>${esc(m)}</p></a>`).join(''));
 
