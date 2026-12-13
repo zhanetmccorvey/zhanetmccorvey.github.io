@@ -145,6 +145,36 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .book:hover{background:var(--gold)}
 .honors .speak{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--rust)}
 .hero .tag{font:800 clamp(14px,1.4vw,16px)/1.3 Archivo,sans-serif;font-stretch:112%;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);margin:-8px 0 14px}
+.logoband{padding:26px max(5vw,16px) 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.lt{font:800 13px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0}
+.pause{background:none;border:1px solid var(--line);color:var(--mute);font:600 13px/1 inherit;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}
+.pause:hover{border-color:var(--ink);color:var(--ink)}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mtrack{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:mq 48s linear infinite}
+.mq:hover .mtrack,.logos.paused .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mtrack li{flex:none;padding:6px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px}
+.lo{display:block;height:var(--h);aspect-ratio:var(--r);background:var(--ink);opacity:.82;-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+.mtrack .nm{font:700 17px/1.2 Archivo,sans-serif;color:var(--ink);opacity:.82;white-space:nowrap}
+.mtrack small{font-size:11px;color:var(--mute);margin-top:5px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto;row-gap:10px}.mtrack li[aria-hidden]{display:none}.mq{-webkit-mask-image:none;mask-image:none}.pause{display:none}}
+@media(max-width:600px){.mtrack li{padding:6px 24px}.mtrack{animation-duration:38s}}
+.yrs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.yrs::-webkit-scrollbar{display:none}
+.yrs button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:800 17px/1 Archivo,sans-serif;font-stretch:112%;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.yrs button:hover{border-color:#fff}
+.yrs button[aria-selected=true]{background:#fff;color:var(--deep);border-color:#fff}
+.yrs button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yrpanel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 56px;padding-top:30px;align-items:start;min-height:280px}
+.yrpanel .big{font:850 clamp(64px,8.5vw,132px)/.85 Archivo,sans-serif;font-stretch:112%;color:#fff;letter-spacing:-.02em}
+.yrpanel .of{display:block;margin-top:14px;font-size:14px;color:rgba(255,255,255,.75)}
+.yrpanel ul{list-style:none;margin:0;padding:0}
+.yrpanel li{padding:14px 0;border-top:1px solid rgba(255,255,255,.28);font-size:17px;line-height:1.45;color:#fff}
+.yrpanel li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.yrpanel li b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+@media(prefers-reduced-motion:no-preference){.yrpanel>*{animation:yin .45s ease}@keyframes yin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media(max-width:700px){.yrpanel{grid-template-columns:minmax(0,1fr);min-height:0}}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.film,.about,.fair,.close{grid-template-columns:minmax(0,1fr)}.about figure{max-width:520px}}
@@ -200,6 +230,28 @@ nav.top .wrap{padding:8px 0;gap:0}
   </div>
 </header>
 
+<section class="logoband" aria-label="Organizations">
+  <div class="wrap">
+    <div class="logos" id="logos">
+      <div class="lhead"><p class="lt">Worked with &amp; featured in</p><button class="pause" type="button" id="lpause" aria-pressed="false">Pause</button></div>
+      <div class="mq"><ul class="mtrack" id="mtrack" aria-label="Organizations I have worked with and been featured in">
+        <li><span class="lo" role="img" aria-label="The Allstate Foundation" style="--h:26px;--r:134/30;--u:url(img/logos/allstate.png)"></span><small>The Allstate Foundation</small></li>
+        <li class="nm">White House Initiative on HBCUs</li>
+        <li><span class="lo" role="img" aria-label="Oak View Group" style="--h:36px;--r:500/187;--u:url(img/logos/oak-view-group.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="Jackson Advocate" style="--h:36px;--r:1264/570;--u:url(img/logos/jackson-advocate.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="University of Michigan" style="--h:22px;--r:1541/161;--u:url(img/logos/umich.png)"></span></li>
+        <li class="nm">HBCU Legends on Sports Illustrated</li>
+        <li><span class="lo" role="img" aria-label="Jackson State University" style="--h:36px;--r:444/138;--u:url(img/logos/jsu.png)"></span></li>
+        <li class="nm">Office of Congresswoman Shontel Brown</li>
+        <li><span class="lo" role="img" aria-label="Our Mississippi Home" style="--h:34px;--r:1500/446;--u:url(img/logos/our-mississippi-home.png)"></span></li>
+        <li><span class="lo" role="img" aria-label="Educators Rising" style="--h:44px;--r:1450/700;--u:url(img/logos/educators-rising.png)"></span></li>
+        <li class="nm">Cleveland 19</li>
+        <li class="nm">Las Vegas HBCU Classic</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="band blue" id="film">
   <div class="wrap film">
     <video controls preload="metadata" poster="media/at-sixteen-poster.jpg">
@@ -233,10 +285,11 @@ nav.top .wrap{padding:8px 0;gap:0}
 <section class="band blue" id="timeline">
   <div class="wrap">
     <div class="tl-head">
-      <div><h2>The timeline</h2><p class="lede" style="margin:10px 0 0">From a school board microphone to a national stage, year by year.</p></div>
-      <div class="arrows"><button type="button" data-go="tl" data-dir="-1" aria-label="Earlier years">←</button><button type="button" data-go="tl" data-dir="1" aria-label="Later years">→</button></div>
+      <div><h2>The timeline</h2><p class="lede" style="margin:10px 0 0">From a school board microphone to a national stage. Pick a year.</p></div>
+      <div class="arrows"><button type="button" id="tlPrev" aria-label="Earlier year">←</button><button type="button" id="tlNext" aria-label="Later year">→</button></div>
     </div>
-    <div class="track" id="tl" tabindex="0" aria-label="Timeline, scroll sideways"></div>
+    <div class="yrs" id="tlTabs" role="tablist" aria-label="Years"></div>
+    <div class="yrpanel" id="tl" role="tabpanel"></div>
   </div>
 </section>
 
@@ -348,7 +401,16 @@ const years=[
  ["2025",[["March–October","Social media and communications intern for the Las Vegas HBCU Classic through the DREAM Foundation."],["Summer","TRIO debate team places 2nd at the SAEOPP regional competition."],["August","First Sean M. Boger Legacy Scholars named; FAIR5 campaign launches for FAIR's fifth year."],["2025","FAIR named an Allstate Foundation Changemaker Grantee."],["October","SGA Chief of Staff, welcomed by Mississippi's IHL board."]]],
  ["2026",[["April","Jackson State University Student Hall of Fame; completes student teaching and a B.S. in Social Science Education."],["July–August","Boger Scholarship round 2 draws applicants from 35 states and territories; two more scholars named."],["August 31","Featured in the 18th Edition of Who's Who in Black Cleveland."],["September","Begins the M.A. in Social Impact Leadership at Michigan, inaugural cohort."],["October","Named an HBCUniverse 30 Under 30 honoree in Community & Impact."],["Fall","Launches The HBCU Experience Project at JSU and NC A&T."]]]
 ];
-document.getElementById('tl').innerHTML=years.map(([y,items])=>`<div class="year"><h3>${y}</h3><ul>${items.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+{const tabs=document.getElementById('tlTabs'),pan=document.getElementById('tl');let cur=years.length-1;
+tabs.innerHTML=years.map(([y],i)=>`<button type="button" role="tab" id="tly${i}" aria-controls="tl" aria-selected="false" tabindex="-1">${esc(y)}</button>`).join('');
+const B=[...tabs.children];
+const show=(i,focus)=>{cur=(i+years.length)%years.length;const [y,items]=years[cur];B.forEach((b,k)=>{b.setAttribute('aria-selected',k===cur);b.tabIndex=k===cur?0:-1});const b=B[cur];tabs.scrollLeft=b.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2;if(focus)b.focus();pan.setAttribute('aria-labelledby','tly'+cur);pan.innerHTML=`<div><div class="big">${esc(y)}</div><span class="of">${cur+1} of ${years.length}</span></div><ul>${items.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ul>`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(B.indexOf(b))});
+tabs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(cur+d,true)}});
+document.getElementById('tlPrev').addEventListener('click',()=>show(cur-1));
+document.getElementById('tlNext').addEventListener('click',()=>show(cur+1));
+show(cur)}
+{const tr=document.getElementById('mtrack');if(tr){tr.insertAdjacentHTML('beforeend',tr.innerHTML.replace(/<li/g,'<li aria-hidden="true"'));const lp=document.getElementById('lpause'),lg=document.getElementById('logos');lp.addEventListener('click',()=>{const p=lg.classList.toggle('paused');lp.textContent=p?'Play':'Pause';lp.setAttribute('aria-pressed',p)})}}
 
 const honors=[
  ["Recognition",[["HBCUniverse 30 Under 30, Community & Impact","2026"],["Who's Who in Black Cleveland, 18th Edition","2026"],["Jackson State University Student Hall of Fame","2026"],["White House HBCU Scholar","2024–25"],["Allstate Foundation Changemaker Grantee (FAIR)","2025"]]],
